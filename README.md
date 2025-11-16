@@ -12,14 +12,15 @@ The work is implemented in a single Jupyter notebook:
 
 - Baseline **OLS regression** explains roughly **a quarter of the variance** in annual savings, with an MAE of about **£5,600**.
 - A **two-stage approach** works better than a single regression:
-  1. **Classify** whether a customer is a saver (`is_saver` = annual savings > 0).  
-  2. For savers only, **predict the savings amount** with a regression model.
+  1. **Stage 1**: **Classify** whether a customer is a saver (`is_saver` = annual savings > 0).  
+  2. **Stage 2**: For savers only, **predict the savings amount** with a regression model.
 - **Interpretability:** OLS shows that **age, credit score, and savings balance** are consistently strong drivers of savings.
 - **Ethical red flags:** features such as **gender, ethnicity, geo_region**, and **gambling_spend** raise fairness concerns.
 - Removing ethically questionable features had **minimal impact on accuracy**, which supports dropping them in a responsible deployment.
 - The biggest improvement opportunity is **Stage-1 classification** (zero vs positive savers).
 - **XGBoost** with regularisation performs best on positive savers in this notebook, but needs careful tuning and ethical feature selection before any production use.
 
+![XGB model result ](images/final-result.png)
 ---
 
 ## Project Goal
@@ -37,11 +38,12 @@ The focus is not only on predictive accuracy but also on:
 
 ---
 
+
 ## Data
 
 The notebook loads an Excel file:
 
-- **Path (recommended):** `data/savings_customers_data_v1_8.xlsx`
+- **Path (recommended):** `data/savings_customers_data_v1 8.xlsx`
 
 Main variables:
 
@@ -176,4 +178,5 @@ bank-savings-forecasting/
 ├─ notebooks/
 │  └─ EDA+training.ipynb
 └─ data/
-   └─ savings_customers_data_v1_8.xlsx
+   └─ savings_customers_data_v1 8.xlsx
+   └─ data_dictionary_v1_8.xlsx
